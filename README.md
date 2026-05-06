@@ -30,14 +30,14 @@ El rewiring de grafos se propone habitualmente para mitigar el over-squashing re
   - **Jacobian Norms** agrupados por distancia hop, como proxy directo de over-squashing (decay exponencial = squashing).
   - **MAD (Mean Average Distance)** sobre embeddings de la penúltima capa, proxy global de over-smoothing.
   - **Dirichlet Energy** sobre aristas, proxy local de over-smoothing.
-  - **GNNExplainer (Fidelity+/-, Sparsity, Permutation Test)** como métricas secundarias de explicabilidad.
+
 
 ## 🚀 Estructura del Repositorio
 
 - `main.py` — orquestador del sweep experimental `(dataset × strategy × budget)`. Genera CSV, JSON y todas las figuras.
 - `models.py` — arquitecturas `GAT` y `GATGraphLevel`, extracción de embeddings y attention weights.
 - `rewiring.py` — implementación de las cuatro estrategias parametrizadas por presupuesto, con BFS / Floyd-Warshall según el tamaño del grafo.
-- `metrics.py` — cálculo de Jacobian por distancia, MAD, Dirichlet energy, Fidelity+/- y permutation test.
+- `metrics.py` — cálculo de Jacobian por distancia, MAD, Dirichlet energy.
 - `datasets.py` — cargadores para RingTransfer (sintético), Cora (Planetoid) y MNIST Superpixels.
 - `train.py` — bucles de entrenamiento para los tres modos (single-graph, multi-graph, graph-level) con detección automática de device.
 - `visualize.py` — generación de las figuras: curvas de trade-off, frontera de Pareto, resumen cross-dataset y mapas de atención.
